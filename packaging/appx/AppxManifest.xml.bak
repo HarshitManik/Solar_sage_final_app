@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10">
+  <Identity
+    Name="InewativeTech.SolarSageAI"
+    Publisher="CN=49D7E423-1651-4550-91E4-67E19FA66CB1"
+    Version="1.0.0.0"
+    ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Solar Sage AI</DisplayName>
+    <PublisherDisplayName>Inewative Tech</PublisherDisplayName>
+    <Logo>assets\Square150x150Logo.png</Logo>
+  </Properties>
+  <Resources>
+    <Resource Language="en-US" />
+  </Resources>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22631.0" />
+  </Dependencies>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <Capability Name="internetClient" />
+  </Capabilities>
+  <Applications>
+    <Application
+      Id="SolarSageAI"
+      Executable="app\SolarSage AI.exe"
+      EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="SolarSage AI"
+        Description="AI-powered solar panel inspection"
+  Square150x150Logo="assets\Square150x150Logo.png"
+  Square44x44Logo="assets\Square44x44Logo.png"
+        BackgroundColor="#101317" />
+      <Extensions>
+  <desktop:Extension Category="windows.fullTrustProcess" Executable="app\resources\backend-bin\solarsage-backend.exe" />
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

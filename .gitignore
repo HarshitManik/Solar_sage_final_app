@@ -1,0 +1,55 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Dataset (exclude raw images)
+data/
+
+# Certificates and keys
+*.pfx
+*.pvk
+*.cer
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+
+# Logs
+*.log
+
+# Ignore node rebuild cache
+.cache/
+
+# Model files (keep these)
+*.h5
+*.onnx
+node_modules/
+dist/
+release/
+uploads/
+*.dmg
+*.zip
+*.exe
+*.msi
+*.appx
+*.msix*
+service/build/
+service/dist/
+.venv/
+__pycache__/
+*.pyc
+
+.DS_Store

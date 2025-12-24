@@ -1,0 +1,31 @@
+name: Build Solar Sage App
+
+on:
+  push:
+    tags:
+      - 'v*'   # runs on version tags like v1.0.0
+  workflow_dispatch: {}  # manual trigger
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Windows .exe
+        run: npm run dist:win
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: solar-sage-windows
+          path: dist/*.exe

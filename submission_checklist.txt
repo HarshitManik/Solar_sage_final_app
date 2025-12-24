@@ -1,0 +1,27 @@
+SolarSage AI - Store Submission Checklist
+
+Package Details:
+- Path: dist\SolarSage AI 1.0.0.appx
+- Identity Name: InewativeTech.SolarSageAI
+- Publisher: CN=49D7E423-1651-4550-91E4-67E19FA66CB1
+- Display Name: Solar Sage AI
+- Publisher Display Name: Inewative Tech
+
+Target Platform:
+- Device Family: Windows.Desktop
+- Min Version: 10.0.17763.0
+- Max Tested: 10.0.22631.0
+
+Validation Results:
+- MakeAppx Validate: FAILED
+- Signature Verify: FAILED
+
+Important Notes:
+- Uncheck Xbox/HoloLens in Partner Center. Desktop only.
+- Capabilities: internetClient, runFullTrust
+- Backend runs locally to protect user data
+
+Next Steps:
+1. Upload to Partner Center > Packages
+2. Select Windows.Desktop only
+3. Provide runFullTrust justification

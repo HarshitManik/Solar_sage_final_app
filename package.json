@@ -1,0 +1,67 @@
+{
+  "name": "solar-sage-ai",
+  "version": "1.0.0",
+  "description": "Local desktop AI app to classify solar panel images (CLEAN vs DIRTY).",
+  "author": "Shaurya Punj",
+  "private": true,
+  "main": "app/main.js",
+  "build": {
+    "appId": "SolarSageAI.SolarSageAI",
+    "productName": "SolarSage AI",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**/*",
+      "build/**/*",
+      "!**/.git/**",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "backend-bin",
+        "to": "solarsage-backend",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "packaging/appx/assets",
+        "to": "assets",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": "appx",
+      "icon": "packaging/appx/assets/256x256.png",
+      "artifactName": "${productName} ${version}.${ext}",
+      "executableName": "SolarSage AI"
+    },
+    "appx": {
+      "applicationId": "SolarSageAI",
+      "identityName": "InewativeTech.SolarSageAI",
+      "publisher": "CN=SolarSageDevTest",
+      "publisherDisplayName": "Inewative Tech",
+      "displayName": "SolarSage AI",
+      "backgroundColor": "#101317",
+      "showNameOnTiles": true,
+      "languages": ["en-US"]
+    }
+  },
+  "scripts": {
+    "start": "electron .",
+    "build:backend": "powershell -ExecutionPolicy Bypass -File tools/build-backend.ps1",
+    "build:electron": "electron-builder --win appx --config electron-builder.yml",
+    "pack:msix": "npm run build:backend && npm run build:electron && powershell -ExecutionPolicy Bypass -File tools/build-msix.ps1",
+    "preflight": "powershell -ExecutionPolicy Bypass -File tools/preflight.ps1",
+    "clean:locks": "powershell -Command \"taskkill /F /IM node.exe /IM electron.exe /IM signtool.exe /IM makeappx.exe 2>$null; exit 0\"",
+    "clean:build": "powershell -Command \"Remove-Item -Recurse -Force dist,node_modules,.parcel-cache,node_modules\\.cache,package-lock.json -ErrorAction SilentlyContinue; exit 0\""
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "electron": "^25.8.4",
+    "electron-builder": "^26.0.12"
+  }
+}

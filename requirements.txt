@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+numpy>=1.26
+requests>=2.31
+onnx>=1.15
+onnxruntime>=1.18
+tqdm>=4.66
+python-multipart>=0.0.9
+tensorflow>=2.13.0
+tf2onnx>=1.15.0
+protobuf>=3.20.0

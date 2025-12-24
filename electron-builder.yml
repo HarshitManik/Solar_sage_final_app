@@ -1,0 +1,37 @@
+appId: SolarSageAI.SolarSageAI
+productName: SolarSage AI
+directories:
+  output: dist
+  buildResources: build
+files:
+  - app/**/*
+  - build/**/*
+  - "!**/.git/**"
+  - "!**/*.map"
+extraResources:
+  - from: backend-bin
+    to: solarsage-backend
+    filter: ["**/*"]
+  - from: packaging/appx/assets
+    to: assets
+    filter: ["**/*"]
+asar: true
+win:
+  target: appx
+  icon: packaging/appx/assets/256x256.png
+  artifactName: "${productName} ${version}.${ext}"
+  executableName: "SolarSage AI"
+  signAndEditExecutable: true
+  extraResources:
+    - from: "packaging/appx/assets"
+      to: "assets"
+appx:
+  identityName: InewativeTech.SolarSageAI
+  publisher: CN=SolarSageDevTest
+  publisherDisplayName: Inewative Tech
+  displayName: Solar Sage AI
+  applicationId: SolarSageAI
+  backgroundColor: "#101317"
+  showNameOnTiles: true
+  customManifestPath: packaging/appx/AppxManifest.xml
+  sign: true
